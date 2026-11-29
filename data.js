@@ -60,4 +60,28 @@ const extra17=[
 ['appendixY','Final report appendix guide','Canvas','Document','final','Supporting evidence and instruments.','Keep the main report focused on findings. Include anonymized response summaries and evaluation instruments in the appendix. Remove identifying details before sharing supporting materials.'],
 ['reflectY','Individual reflection submission clarification','Ed Discussion','Instructor post','final','A question about where reflections belong.','Can we submit a single reflection written together?\n\nInclude one individually written reflection per team member. Each reflection should describe that person’s contribution and lessons learned.']];
 for(const [id,title,platform,type,context,summary,body] of extra17) resources.push({id,title,platform,type,context,summary,body,author:'Course staff',date:'Nov 26',important:false});
-const checkSets={X:[['Latest submission deadline','December 9 at 9 AM','deadline'],['Minimum prototype requirements','Three interactive screens','proto'],['Recommended evaluation method','Paired comparison','method'],['Participant recruitment channel','Course discussion board','recruitX'],['Required evaluation materials','Task prompts and survey questions','submitX']],Y:[['Latest submission deadline','December 16 at 9 AM','finaldate'],['Prototype video requirements','Two-minute walkthrough','video'],['Reporting incomplete attempts','Report incomplete attempts separately','reportY'],['Required appendix materials','Anonymized response summaries and evaluation instruments','appendixY'],['Individual reflection requirements','One individually written reflection per team member','reflectY']]};
+
+resources.forEach(r=>r.course='hci');
+const courses={hci:{code:'CS 6750',name:'Human-Computer Interaction',assignment:'Team Project Check-In 4'},ai:{code:'CS 7632',name:'Game Artificial Intelligence',assignment:'Pathfinding Assignment'}};
+const newResources=[
+['hLimit','Check-in report length','Ed Discussion','Instructor post','assign','A question about page limits.','The report may contain up to 15 pages. References are excluded.'],
+['hFormat','Check-in submission format clarification','Ed Discussion','Instructor post','assign','Accepted upload types.','Submit one PDF file. Do not upload a ZIP archive.'],
+['hOffice','Project office hours this week','Ed Discussion','Announcement','assign','Upcoming live help session.','The next office hours are Tuesday at 7 PM ET.'],
+['hTemplate','Team project report template','Canvas','Document','assign','Blank report structure for the check-in.','Use Team_Project_Template.pdf as the report template.'],
+['aDeadline','Pathfinding deadline extension','Canvas','Announcement','assign','A revised submission date.','The new deadline is December 11 at 11:59 PM ET.'],
+['aLimit','Pathfinding upload size','Ed Discussion','Instructor post','assign','Upload size clarification.','The maximum submission size is 20 MB.'],
+['aFormat','Pathfinding submission format','Ed Discussion','Instructor post','assign','Accepted upload types.','Submit a single ZIP archive.'],
+['aOffice','Project office hours this week','Ed Discussion','Announcement','assign','Upcoming live help session.','The next office hours are Thursday at 8 PM ET.'],
+['aStarter','Pathfinding starter code','Canvas','Document','assign','Starter project package.','Use Pathfinding_Starter.zip as the starter code package.'],
+['aMap','Map loading question','Ed Discussion','Discussion','assign','Discussion about map coordinates.','The sample maps use row and column coordinates. Check the example map before testing.'],
+['aTests','Testing your pathfinder','Canvas','Document','assign','Suggestions for local testing.','Try an empty map, a blocked goal, and a narrow corridor.'],
+['aQuiz','Quiz review schedule','Canvas','Announcement','home','Review session for the next quiz.','The review session is Monday at 6 PM ET.'],
+['aTree','Behavior trees overview','Ed Lessons','Lesson','final','Decision-making module.','Behavior trees organize actions using selectors and sequences.'],
+['aSearch','Search and heuristics','Ed Lessons','Lesson','assign','Pathfinding lecture notes.','A heuristic estimates the remaining cost to a goal.'],
+['aRubric','Project grading guide','Canvas','Document','final','General grading criteria.','Explain design decisions and include reproducible tests.'],
+['aPolicy','Late submission policy','Ed Discussion','Instructor post','home','General course policy.','Contact course staff if an upload problem occurs.'],
+['aBuild','Build environment questions','Ed Discussion','Discussion','assign','Questions about local builds.','Use the provided project configuration and check the console for errors.'],
+['aExample','Example maps','Canvas','Document','assign','Sample grid layouts.','Three example maps are provided for practice.']];
+for(const [id,title,platform,type,context,summary,body] of newResources) resources.push({id,title,platform,type,context,summary,body,course:id.startsWith('h')?'hci':'ai',author:'Course staff',date:'Nov 28',important:id==='aDeadline'||id==='hOffice'||id==='aOffice'});
+Object.assign(resources.find(r=>r.id==='deadline'),{platform:'Canvas',type:'Announcement',body:'The new deadline is December 9 at 9 AM.',summary:'A revised submission date.'});
+const checkSets={X:[['Latest deadline','December 9 at 9 AM','deadline'],['Maximum report length','15 pages','hLimit'],['Submission format','PDF','hFormat'],['Next office hours','Tuesday, 7 PM ET','hOffice'],['Project template','Team_Project_Template.pdf','hTemplate']],Y:[['Latest deadline','December 11 at 11:59 PM ET','aDeadline'],['Maximum upload size','20 MB','aLimit'],['Submission format','ZIP','aFormat'],['Next office hours','Thursday, 8 PM ET','aOffice'],['Starter code','Pathfinding_Starter.zip','aStarter']]};
