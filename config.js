@@ -1,1 +1,1 @@
-window.COLLECTION_URL = 'https://script.google.com/macros/s/AKfycbyFloic49z0Uf1WAIjUP8YD4IqtotuzABktDkDbtVsrCcJe-W68Jm5G754IVO9CW25y/exec';
+window.COLLECTION_URL = 'https://script.google.com/macros/s/AKfycbzpkb9awF9QEe3s9QZoL46s_rYf_AUetEBwqRL94s3E-p5xf3dpEnEbp30KLGqvtehX/exec';
